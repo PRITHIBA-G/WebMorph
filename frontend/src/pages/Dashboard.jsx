@@ -329,25 +329,34 @@ return (
 
 {intent === "admission" && (
     <div className="admission-workflow">
+       <div className="admission-header">
+    <div>
+        <span className="section-eyebrow">PATIENT INTAKE OPERATIONS</span>
+        <h2>Admission Management Centre</h2>
+        <p>Coordinate patient intake, review waiting cases and monitor completed admissions.</p>
+    </div>
 
-        <div className="workflow-header">
-            <div>
-                <span className="section-eyebrow">PATIENT INTAKE</span>
-                <h2>Admission Workflow</h2>
-                <p>Track patients through their admission status.</p>
-            </div>
+    <div className="admission-total">
+        <strong>{admissionWaitingPatients.length}</strong>
+        <span>Waiting Admissions</span>
+    </div>
+</div>
 
-            <select
-                value={departmentFilter}
-                onChange={(e) => setDepartmentFilter(e.target.value)}
-            >
-                <option value="All">All Departments</option>
-                <option value="Cardiology">Cardiology</option>
-                <option value="Neurology">Neurology</option>
-                <option value="Orthopedics">Orthopedics</option>
-                <option value="General Medicine">General Medicine</option>
-            </select>
-        </div>
+<div className="admission-toolbar">
+    <h3>Department Admission Queue</h3>
+
+    <select
+        value={departmentFilter}
+        onChange={(e) => setDepartmentFilter(e.target.value)}
+    >
+        <option value="All">All Departments</option>
+        <option value="Cardiology">Cardiology</option>
+        <option value="Neurology">Neurology</option>
+        <option value="Orthopedics">Orthopedics</option>
+        <option value="General Medicine">General Medicine</option>
+    </select>
+</div>
+       
 
         <div className="workflow-summary">
             <div>
