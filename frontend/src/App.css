@@ -1007,6 +1007,53 @@ tbody tr:hover {
   color: #87777e;
   line-height: 1.6;
 }
+/* Admission Operations Header */
+
+.admission-header {
+    background: #263c4b;
+    color: white;
+    padding: 28px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admission-header h2 {
+    margin: 8px 0;
+    font-size: 26px;
+}
+
+.admission-header p {
+    color: #cbd9e0;
+    margin: 0;
+}
+
+.admission-total {
+    background: #385668;
+    padding: 16px 24px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.admission-total strong {
+    font-size: 30px;
+}
+
+.admission-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.admission-toolbar select {
+    padding: 11px;
+    border: 1px solid #cbd9e0;
+    border-radius: 8px;
+}
 
 /* Responsive Design */
 
@@ -1044,6 +1091,7 @@ tbody tr:hover {
     flex-direction: column;
   }
 }
+
 
 @media (max-width: 700px) {
   .app-shell {
