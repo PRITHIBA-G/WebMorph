@@ -881,7 +881,15 @@ tbody tr:hover {
   justify-content: space-between;
   align-items: center;
 }
-
+.discharge-toolbar select:hover{
+  border-color: #8b3549
+   transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.discharge-summary > div:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(75, 15, 30, 0.16);
+    border-color: #8b3549;
+}
 .discharge-summary span {
   color: #78666d;
 }

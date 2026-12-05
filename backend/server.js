@@ -2,6 +2,11 @@ const express = require("express");
 const cors = require('cors');
 require("dotenv").config();
 const app = express();
+const mongoose = require("mongoose");
+
+mongoose.connect("mongodb://127.0.0.1:27017/webmorph_hospital")
+  .then(() => console.log("MongoDB connected successfully"))
+  .catch((error) => console.log("MongoDB connection error:", error));
 app.use(cors());
 app.use(express.json());
 app.get("/", (req, res) => {
@@ -10,7 +15,16 @@ app.get("/", (req, res) => {
 app.get("/api/health", (req, res) => {
     res.json({ message: "WebMorph Backend is connected successfully!" });
 });
+const Patient = require("./models/Patient");
 
+app.get("/api/patients", async (req, res) => {
+  try {
+    const patients = await Patient.find();
+    res.json(patients);
+  } catch (error) {
+    res.status(500).json({ error: "Failed to fetch patients" });
+  }
+});
 app.post("/api/intent", async (req, res) => {
   try {
     const { command } = req.body;

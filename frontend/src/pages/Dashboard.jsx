@@ -1,5 +1,4 @@
-import { useState } from "react";
-import {patients} from "../data/hospitalData";
+import { useState, useEffect } from "react";
 import StatCard from "../components/StatCard";
 import PatientTable from "../components/PatientTable";
 import CommandBar from "../components/CommandBar";
@@ -7,6 +6,14 @@ import { detectIntent } from "../services/intentService";
 
 
 function Dashboard() {
+    const [patients, setPatients] = useState([]);
+
+useEffect(() => {
+    fetch("http://localhost:5000/api/patients")
+        .then((res) => res.json())
+        .then((data) => setPatients(data))
+        .catch((error) => console.log("Patient loading error:", error));
+}, []);
     const [userCommand, setUserCommand] = useState("");
     const [intent, setIntent] = useState("overview");
     const [departmentFilter, setDepartmentFilter] = useState("All");
