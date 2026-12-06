@@ -1,82 +1,81 @@
 # WebMorph – Intent-Adaptive Hospital Operations Workspace
 
-WebMorph is an intent-adaptive hospital operations workspace that dynamically reorganizes its interface based on the user's intent.
+WebMorph is an AI-powered hospital operations workspace that dynamically reorganizes its interface based on the user's operational intent. It provides four task-focused workspaces for monitoring hospital activities.
 
-Instead of using a traditional static dashboard, WebMorph adapts its layout, components, information hierarchy, and workspace views to help hospital staff focus on specific operational tasks.
+## Features
 
-## Problem Statement
-
-Traditional hospital dashboards display the same information and layout regardless of the user's task. This can make it difficult to focus on specific operations such as patient admissions, laboratory tests, and discharges.
-
-## Our Solution
-
-WebMorph transforms a single hospital dashboard into specialized workspaces based on natural-language user commands.
-
-Users can enter commands, and the system identifies their intent and switches to the relevant workspace.
-
-## Key Features
-
-- **Intent-Based Navigation:** Switch between workspaces using natural-language commands.
-- **Overview Workspace:** Provides a general view of hospital operations.
-- **Admission Workspace:** Organizes waiting and admitted patients into a dedicated workflow.
-- **Laboratory Workspace:** Displays pending tests, department filters, priorities, and test queues.
-- **Discharge Workspace:** Organizes discharge queues by status and department.
-- **Dynamic Interface:** Each workspace has its own layout, visual hierarchy, and task-focused components.
-- **Department Filtering:** Filter patient records by hospital department.
+- **Overview:** Hospital statistics, department activity and operational alerts.
+- **Admission:** Waiting and admitted patient records with department filters.
+- **Laboratory:** Pending and completed tests, priority indicators and patient selection.
+- **Discharge:** Delayed, pending and not-ready discharge information.
+- **AI Intent Detection:** Uses Google Gemini to classify natural-language commands and identify the relevant workspace.
+- **Dynamic Interface:** Changes information hierarchy and components according to the selected workspace.
 
 ## Technology Stack
 
-**Frontend**
-- React.js
-- Vite
-- JavaScript
-- CSS
+| Component | Technologies |
+|---|---|
+| Frontend | React.js, Vite, JavaScript, CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas, Mongoose |
+| AI Integration | Google Gemini API |
+| Deployment | Vercel, Render |
 
-**Backend**
-- Node.js
-- Express.js
-- Gemini API
-
-## Project Structure
+## System Architecture
 
 ```text
-WebMorph/
-├── backend/
-│   ├── server.js
-│   ├── package.json
-│   └── .gitignore
-│
-├── frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── data/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   ├── App.jsx
-│   │   └── App.css
-│   ├── package.json
-│   └── index.html
-│
-└── README.md
+             User
+               |
+               v
+      React + Vite Frontend
+            (Vercel)
+               |
+               v
+       Node.js + Express
+            (Render)
+          /         \
+         v           v
+    Gemini API   MongoDB Atlas
+    Intent       Patient Records
+    Detection
 ```
 
-## Getting Started
+The backend handles intent classification requests and patient-data retrieval. React displays the appropriate workspace based on the classified intent.
 
-### 1. Clone the repository
+## Patient Data
+
+- MongoDB Atlas stores 10 fictional patient records.
+- Patient IDs: P101–P110.
+- Records include department, admission status, laboratory status and discharge status.
+
+## Live Demo
+
+- **Frontend:** https://web-morph-dun.vercel.app/
+- **Backend:** https://webmorph-pyoy.onrender.com
+- **GitHub:** https://github.com/PRITHIBA-G/WebMorph
+
+## Run Locally
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/PRITHIBA-G/WebMorph.git
 cd WebMorph
 ```
 
-### 2. Start the backend
+**1. Backend**
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file inside the backend folder and add your Gemini API key using the environment variable expected by `server.js`.
+Create a `.env` file inside the backend folder:
+
+```env
+MONGO_URI=your_mongodb_connection_string
+GEMINI_API_KEY=your_gemini_api_key
+```
 
 Start the backend:
 
@@ -84,7 +83,7 @@ Start the backend:
 node server.js
 ```
 
-### 3. Start the frontend
+**2. Frontend**
 
 Open another terminal:
 
@@ -94,19 +93,21 @@ npm install
 npm run dev
 ```
 
-Open the local URL displayed by Vite in your browser.
+## Limitations
 
-## Example Commands
+- Uses fictional patient data.
+- Authentication and authorization are not implemented.
+- No real hospital system integration.
+- No clinical decision support.
+- Developed as a hackathon prototype, not a production-ready hospital system.
 
-- Show me pending laboratory tests in Cardiology.
-- Display waiting admissions.
-- Show delayed discharges.
-- Give me an overview of hospital operations.
+## Future Scope
 
-## Project Goal
-
-To demonstrate how user intent can reshape an interface beyond responsive resizing, creating task-specific workspaces that improve focus and usability.
+- Role-based access and permissions.
+- Real-time hospital data integration.
+- Audit trails and expanded operational workflows.
+- Usability testing and performance evaluation.
 
 ---
 
-**Built for WD-02: Interfaces That Reconfigure Around User Intent.**
+**WebMorph – From static dashboards to interfaces that adapt to operational intent.**
