@@ -9,8 +9,7 @@ function Dashboard() {
     const [patients, setPatients] = useState([]);
 
 useEffect(() => {
-    fetch("http://localhost:5000/api/patients")
-        .then((res) => res.json())
+fetch("https://webmorph-pyoy.onrender.com/api/patients")        .then((res) => res.json())
         .then((data) => setPatients(data))
         .catch((error) => console.log("Patient loading error:", error));
 }, []);
@@ -34,7 +33,7 @@ const handleCommand = async (command) => {
         setLabDepartmentFilter("All");
         setDischargeDepartmentFilter("All");
         try {
-            const res = await fetch("http://localhost:5000/api/intent", {
+            const res = await fetch("https://webmorph-pyoy.onrender.com/api/intent", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
