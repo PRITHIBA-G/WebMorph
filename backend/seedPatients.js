@@ -16,14 +16,24 @@ const patients = [
   { id: "P110", name: "Kavya", department: "Orthopedics", admission: "Admitted", test: "Pending", discharge: "Delayed", testName: "Joint X-Ray", testTime: "10:30", sampleType: "Imaging", priority: "Normal", assignedLab: "Radiology Lab", result: "Awaiting test" }
 ];
 
+
 async function seedPatients() {
   try {
-    await mongoose.connect("mongodb://127.0.0.1:27017/webmorph_hospital");
-    await Patient.deleteMany({});
-    await Patient.insertMany(patients);
-    console.log("10 patient records inserted successfully!");
+    await mongoose.connect(process.env.MONGO_URI);
+
+    await Patient.bulkWrite(
+      patients.map((patient) => ({
+        updateOne: {
+          filter: { id: patient.id },
+          update: { $set: patient },
+          upsert: true
+        }
+      }))
+    );
+
+    console.log("10 patient records transferred to Atlas successfully!");
   } catch (error) {
-    console.log(error);
+    console.log("Seeding error:", error.message);
   } finally {
     await mongoose.disconnect();
   }
